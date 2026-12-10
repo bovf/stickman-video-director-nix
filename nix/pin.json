@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.10.1",
+  "revision": "621bc0dad3dfa413e20acd1d2502cd9a292f2b1b",
+  "archive": {
+    "name": "directing-stickman-videos-v2026.12.10.1.zip",
+    "hash": "sha256-F+3wBRYOvxlhMrDxca4CletQsHjuqEEj8k9d62dVnm4="
+  },
+  "manifest": {
+    "name": "skill-manifest.json",
+    "hash": "sha256-4dQqoLmlpYRm5cvYmIwjfejGSOs4ape79hBoPnnicOM="
+  },
+  "licenseHash": "sha256-OdtSD5SD3bhEGMIdWVR/OdoACDvy2uEDkWYpnWT3FcM=",
+  "files": 2501,
+  "expandedBytes": 771057536,
+  "npmDepsHash": "sha256-uCtYz615O5ltq89wdQLtlL26DQ0V+bDdjs5JTaEfw2M="
+}
