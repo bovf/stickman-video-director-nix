@@ -2,7 +2,7 @@
   description = "Private local Stickman Video Director skill bundle and scoped offline runtime";
 
   # Match the consumer initially; consumers should also follow their own pin.
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
 
   outputs = {
     self,

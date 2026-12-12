@@ -30,4 +30,20 @@ Add the approved private Git input with `inputs.nixpkgs.follows = "nixpkgs"` and
 
 `nix flake check --no-write-lock-file --builders '' -L` validates the release and the native offline runtime. The runtime smoke checks doctors for B1/B4/B6/B8, a synthetic tone and short B1 audio/video preview, B9 scheduling, and scope and approval refusals. It is not acceptance of every style, voice, or finished production. `tests/pi-discovery.mjs` takes the caller's Pi package and this flake's skill output in a disposable offline home. The data exports are available for the other advertised flake systems; the native runtime is only accepted on x86_64 Linux.
 
-For an upstream update, resolve the stable release tag to its immutable Git revision, check both official release digests and the standalone code license, update the exact file count/expanded-byte bounds and npm dependency hash in `nix/pin.json`, then rerun the gates before promotion. Update nixpkgs separately. No public mirrors, sync jobs, or private credentials are configured here.
+For an upstream update, resolve the stable release tag to its immutable Git revision, check both official release digests and the standalone code license, update the exact file count/expanded-byte bounds and npm dependency hash in `nix/pin.json`, then rerun the gates before promotion. Update nixpkgs separately.
+
+## GitLab CI source mirrors
+
+The private GitLab `origin` is canonical. On protected default-branch pushes,
+[GitLab CI](.gitlab-ci.yml) mirrors source only to
+`https://github.com/bovf/stickman-video-director-nix` and
+`https://codeberg.org/bovfbovf/stickman-video-director-nix` on the `nix-cache`
+runner, matching `pi-nix` and `artcraft-nix`. Configure protected, masked
+`GITHUB_TOKEN` and `CODEBERG_TOKEN` (or explicit `GITHUB_MIRROR_URL` /
+`CODEBERG_MIRROR_URL`) CI variables on the GitLab project.
+
+CI does **not** build packages, upload binaries/caches, commit or mirror the
+upstream media archive, push feature branches/tags, or modify consuming repos.
+The release bundle remains marked local-only for binary caches. Verify both
+public mirror heads and source NARs before switching consumer inputs; do not
+treat a skipped mirror as success.
